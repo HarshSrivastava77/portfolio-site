@@ -230,7 +230,7 @@ export default function Projects({ profile }) {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
       <div className="wrap">
-        <SectionIntro tag="Projects" a="Things I’ve," b="Built" id="projects-title" line="Agent and retrieval systems, each with a public repo and the architecture behind it." />
+        <SectionIntro tag="Projects" a="Things I’ve" b="Built" id="projects-title" line="Agent and retrieval systems, each with a public repo and the architecture behind it." />
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
           {profile.projects.map((p, i) => (
             <ProjectCard key={p.id} p={p} index={i} onOpen={setOpen} />

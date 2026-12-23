@@ -176,7 +176,7 @@ export default function MoreBuilds({ profile }) {
   return (
     <section aria-labelledby="builds-title" className="section overflow-hidden">
       <div className="wrap">
-        <SectionIntro tag="Builds" a="Smaller," b="Experiments" id="builds-title" line="Focused repos where I tried one idea at a time. Drag to spin." />
+        <SectionIntro tag="Builds" a="Smaller" b="Experiments" id="builds-title" line="Focused repos where I tried one idea at a time. Drag to spin." />
       </div>
       <Reveal className="mt-10">
         <Carousel3D items={items} />

@@ -215,13 +215,13 @@ export default function Contact({ profile }) {
     <>
       <section id="faq" aria-labelledby="faq-intro" className="relative pt-16 sm:pt-24">
         <div className="wrap">
-          <SectionIntro tag="FAQ" a="Ask Me," b="Anything" id="faq-intro" line="Reach out, or start with the answers below." />
+          <SectionIntro tag="FAQ" a="Ask Me" b="Anything" id="faq-intro" line="Reach out, or start with the answers below." />
         </div>
       </section>
 
       <section id="contact" aria-labelledby="contact-title" className="relative pb-24 pt-20 sm:pb-36 sm:pt-28">
         <div className="wrap text-center">
-          <TwoPartHeading a="Let’s" b="Talk?" id="contact-title" size="!text-[clamp(2.4rem,5.4vw,4.4rem)]" />
+          <TwoPartHeading a="Let’s" b="Talk" id="contact-title" size="!text-[clamp(2.4rem,5.4vw,4.4rem)]" />
           <Reveal as="p" delay={0.1} className="mt-4 text-white/85 sm:text-lg">
             Have a role, a project or a question? Send it my way.
           </Reveal>

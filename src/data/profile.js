@@ -184,46 +184,14 @@ export const profile = {
   ],
 
   /**
-   * Skills, grouped. `short` labels the cluster on the skills map.
+   * Skills, grouped.
    * `usedIn` lists project ids above, rendered as "Used in" links.
    */
   skills: [
-    {
-      title: 'Agentic AI',
-      short: 'Agents',
-      items: ['LangGraph', 'LangChain', 'Model Context Protocol', 'Multi-agent orchestration', 'Supervisor workflows', 'Tool calling', 'Guardrails', 'Human-in-the-loop', 'Checkpointing', 'Prompt engineering'],
-      usedIn: ['tripmate', 'atlas', 'agentic-chatbot'],
-    },
-    {
-      title: 'Retrieval and RAG',
-      short: 'Retrieval',
-      items: ['RAG', 'RAG evaluation', 'Embeddings', 'Semantic search', 'Qdrant', 'FAISS', 'Document chunking', 'Top-K retrieval', 'Citation-aware generation'],
-      usedIn: ['offline-rag', 'agentic-chatbot'],
-    },
-    {
-      title: 'Models and data tooling',
-      short: 'Models & data',
-      items: ['Hugging Face', 'Sentence Transformers', 'BGE embeddings', 'Groq', 'Tavily Search API', 'PyPDF', 'Trafilatura', 'BeautifulSoup4'],
-      usedIn: ['offline-rag', 'atlas'],
-    },
-    {
-      title: 'Backend engineering',
-      short: 'Backend',
-      items: ['Python', 'FastAPI', 'Pydantic', 'PostgreSQL', 'REST APIs', 'Streamlit', 'Evaluation and review workflows'],
-      usedIn: ['tripmate', 'offline-rag'],
-    },
-    {
-      title: 'Shipping',
-      short: 'Shipping',
-      items: ['Docker', 'Docker Compose', 'AWS', 'Git', 'GitHub', 'GitHub Actions'],
-      usedIn: ['offline-rag', 'tripmate', 'agentic-chatbot'],
-    },
-    {
-      title: 'Foundations',
-      short: 'Foundations',
-      items: ['Data structures and algorithms in C++', 'Machine learning', 'Deep learning', 'NLP', 'DBMS', 'Object-oriented programming'],
-      usedIn: [],
-    },
+    { title: 'AI agents', items: ['LangGraph', 'LangChain', 'Model Context Protocol (MCP)', 'Tool calling', 'Guardrails', 'Human-in-the-loop'], usedIn: ['tripmate', 'atlas', 'agentic-chatbot'] },
+    { title: 'Retrieval (RAG)', items: ['Embeddings', 'Semantic search', 'Qdrant', 'FAISS', 'Cited answers'], usedIn: ['offline-rag', 'agentic-chatbot'] },
+    { title: 'Backend', items: ['Python', 'FastAPI', 'Pydantic', 'PostgreSQL', 'REST APIs'], usedIn: ['tripmate', 'offline-rag'] },
+    { title: 'Testing and shipping', items: ['pytest', 'Docker', 'GitHub Actions', 'Git'], usedIn: ['tripmate', 'offline-rag'] },
   ],
 
   /**

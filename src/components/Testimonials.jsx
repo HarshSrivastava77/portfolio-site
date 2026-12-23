@@ -8,7 +8,7 @@ export default function Testimonials({ profile }) {
   return (
     <section aria-labelledby="testimonials-title" className="section">
       <div className="wrap">
-        <SectionIntro tag="Testimonials" a="What People," b="Say" id="testimonials-title" line="Words from people I’ve built with." />
+        <SectionIntro tag="Testimonials" a="What People" b="Say" id="testimonials-title" line="Words from people I’ve built with." />
       </div>
       <Marquee
         className="mt-12"

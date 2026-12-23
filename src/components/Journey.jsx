@@ -1,17 +1,12 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { BadgeCheck } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { EASE } from '../lib/motion';
 import { Reveal, SectionIntro } from './ui';
 
-const DURATION = 6; // seconds per tab when auto-advancing
-
-/** Milestone tabs that auto-advance with a progress bar and pause on hover or focus. */
+/** Milestone tabs. They change only when the visitor picks one. */
 export default function Journey({ profile }) {
   const items = [...profile.experience, ...profile.journey];
-  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const cur = items[active];
 
   const onKey = (e) => {
@@ -26,14 +21,10 @@ export default function Journey({ profile }) {
   return (
     <section id="journey" aria-labelledby="journey-title" className="section">
       <div className="wrap">
-        <SectionIntro tag="Journey" a="How I Got," b="Here" id="journey-title" line="Education, competitions and practice that shaped how I build." />
+        <SectionIntro tag="Journey" a="How I Got" b="Here" id="journey-title" line="Education, competitions and practice that shaped how I build." />
 
         <Reveal
           className="card mx-auto mt-14 max-w-5xl rounded-[2rem] p-3 sm:p-4"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocusCapture={() => setPaused(true)}
-          onBlurCapture={() => setPaused(false)}
         >
           <div role="tablist" aria-label="Milestones" className="grid gap-3 sm:grid-cols-3" onKeyDown={onKey}>
             {items.map((it, i) => {
@@ -53,20 +44,10 @@ export default function Journey({ profile }) {
                   <span className="min-w-0">
                     <span className={`flex items-center gap-1.5 font-medium ${on ? 'text-lavender' : 'text-white'}`}>
                       {it.name}
-                      <BadgeCheck className="h-4 w-4 shrink-0 fill-verified text-black" aria-hidden="true" />
                     </span>
                     <span className="block text-sm text-muted">{it.period}</span>
                   </span>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-black text-xs font-semibold text-white/85">{it.mark}</span>
-                  {on && !reduce && (
-                    <span
-                      key={active}
-                      className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-lavender"
-                      style={{ animation: `progress ${DURATION}s linear forwards`, animationPlayState: paused ? 'paused' : 'running' }}
-                      onAnimationEnd={() => setActive((a) => (a + 1) % items.length)}
-                      aria-hidden="true"
-                    />
-                  )}
                 </button>
               );
             })}
