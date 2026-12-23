@@ -88,8 +88,8 @@ export const profile = {
       kind: 'Ask your documents, get answers with citations',
       repo: `${GH}/Document-RAG-Assistant`,
       demo: '',
-      role: 'Solo project: design, code, tests and Docker setup.',
-      result: 'Answers cite the source file and page. 20 automated tests, linting and type checks run on every push.',
+      role: 'Solo project: design, code, tests, Docker setup and AWS deployment.',
+      result: 'Answers cite the source file and page. 20 automated tests, linting and type checks run on every push. I deployed it on AWS and later took it down when my student credits ended.',
       problem:
         'Language models answer confidently even when they are wrong, and sending every document to a hosted embedding API adds cost and privacy risk.',
       solution:
@@ -103,7 +103,7 @@ export const profile = {
         { text: 'ruff, black, mypy and pytest. Tests mock the embedder and LLM and use in-memory Qdrant, so they run with no API key.', cite: 2 },
         { text: 'Documented AWS deployment paths: EC2, ECS Fargate with ALB and EFS, and GitHub OIDC.', cite: 4 },
       ],
-      stack: ['FastAPI', 'Qdrant', 'BGE embeddings', 'Groq', 'Docker Compose'],
+      stack: ['FastAPI', 'Qdrant', 'BGE embeddings', 'Groq', 'Docker Compose', 'AWS'],
       sources: [
         { label: 'README', url: `${GH}/Document-RAG-Assistant#readme` },
         { label: 'tests/', url: `${GH}/Document-RAG-Assistant/tree/main/tests` },
@@ -191,7 +191,7 @@ export const profile = {
     { title: 'AI agents', items: ['LangGraph', 'LangChain', 'Model Context Protocol (MCP)', 'Tool calling', 'Guardrails', 'Human-in-the-loop'], usedIn: ['tripmate', 'atlas', 'agentic-chatbot'] },
     { title: 'Retrieval (RAG)', items: ['Embeddings', 'Semantic search', 'Qdrant', 'FAISS', 'Cited answers'], usedIn: ['offline-rag', 'agentic-chatbot'] },
     { title: 'Backend', items: ['Python', 'FastAPI', 'Pydantic', 'PostgreSQL', 'REST APIs'], usedIn: ['tripmate', 'offline-rag'] },
-    { title: 'Testing and shipping', items: ['pytest', 'Docker', 'GitHub Actions', 'Git'], usedIn: ['tripmate', 'offline-rag'] },
+    { title: 'Testing and shipping', items: ['pytest', 'Docker', 'AWS', 'GitHub Actions', 'Git'], usedIn: ['tripmate', 'offline-rag'] },
   ],
 
   /**
@@ -215,8 +215,8 @@ export const profile = {
       mark: 'HA',
       period: '2025',
       title: 'Runner-up, HackAthena 2025',
-      text: 'Placed among the top finalists out of 1,259 registered teams at a national-level hackathon.',
-      points: [], // [PLACEHOLDER] what your team built
+      text: 'A national-level hackathon with 1,259 registered teams. Our team of 4 built a heart rate analyzer that picks up sudden changes from a person’s movements. I worked on the AI part, using a basic neural network.',
+      points: ['Team of 4', 'AI part', 'Neural network'],
     },
     {
       id: 'dsa',
