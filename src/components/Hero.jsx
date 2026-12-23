@@ -1,58 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CalendarDays, FolderOpen, ScanFace } from 'lucide-react';
+import { CalendarDays, FolderOpen } from 'lucide-react';
 import { EASE } from '../lib/motion';
 import { GlowButton } from './ui';
 import { bookHref } from './Navbar';
-
-/** Types and erases each role in turn. Width is reserved by the longest role, so nothing shifts. */
-function RoleTyper({ roles }) {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  const [text, setText] = useState(reduce ? roles[0] : '');
-  const longest = roles.reduce((a, b) => (b.length > a.length ? b : a), '');
-
-  useEffect(() => {
-    if (reduce) return;
-    let t;
-    const full = roles[i];
-    let n = 0;
-    let erasing = false;
-    const tick = () => {
-      if (!erasing) {
-        n += 1;
-        setText(full.slice(0, n));
-        if (n === full.length) {
-          erasing = true;
-          t = setTimeout(tick, 2000);
-          return;
-        }
-        t = setTimeout(tick, 75);
-      } else {
-        n -= 1;
-        setText(full.slice(0, n));
-        if (n === 0) {
-          setI((x) => (x + 1) % roles.length);
-          return;
-        }
-        t = setTimeout(tick, 38);
-      }
-    };
-    t = setTimeout(tick, i === 0 ? 700 : 250);
-    return () => clearTimeout(t);
-  }, [i, reduce, roles]);
-
-  return (
-    <span className="relative inline-grid text-left align-baseline">
-      <span className="invisible col-start-1 row-start-1" aria-hidden="true">{longest}</span>
-      <span className="col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-[#8E5BA8] via-[#A979C2] to-[#B98BD0] bg-clip-text text-transparent" aria-hidden="true">
-        {text}
-        <span className="ml-1 inline-block h-[0.8em] w-[3px] translate-y-[0.08em] rounded-full bg-lavender align-baseline" style={{ animation: 'caret 1s steps(1) infinite' }} />
-      </span>
-      <span className="sr-only">{roles.join(', ')}</span>
-    </span>
-  );
-}
 
 /**
  * Wireframe dome over the head. Meridians are redrawn each frame with a
@@ -175,29 +126,47 @@ const PHOTO_MASK = {
 
 export default function Hero({ profile }) {
   const [scan, setScan] = useState(false);
-  const d = (s) => ({ duration: 1, ease: EASE, delay: s });
+  const d = (s) => ({ duration: 0.8, ease: EASE, delay: s });
   const blurIn = { opacity: 0, y: 24, filter: 'blur(12px)' };
   const shown = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
   return (
-    <section id="about" aria-labelledby="hero-title" className="relative pb-10 pt-32 text-center sm:pt-40">
-      <div className="wrap">
-        <h1 id="hero-title" className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 leading-[1.05]">
-          <span className="sr-only">{profile.name}, </span>
-          <motion.span className="font-serif text-[clamp(2.7rem,6.6vw,5.4rem)] italic text-white" initial={blurIn} animate={shown} transition={d(0.2)}>
-            {profile.greeting}
-          </motion.span>
-          <motion.span className="font-sans text-[clamp(2.3rem,6vw,4.9rem)] font-medium tracking-[-0.03em]" initial={blurIn} animate={shown} transition={d(0.32)}>
-            <RoleTyper roles={profile.roles} />
-          </motion.span>
-        </h1>
+    <section id="about" aria-labelledby="hero-title" className="relative pb-10 pt-24 sm:pt-28 lg:pt-32">
+      <div className="wrap grid items-center gap-x-12 gap-y-4 lg:grid-cols-[1.35fr_1fr]">
+        {/* Name, role, availability and buttons: all visible without scrolling */}
+        <div className="order-2 text-center lg:order-1 lg:text-left">
+          <h1 id="hero-title" className="h-display !text-[clamp(2.3rem,5.2vw,4.4rem)]">
+            {profile.name}
+          </h1>
+          <p className="mt-2 text-[clamp(1.2rem,2.3vw,1.9rem)] font-medium tracking-[-0.02em] text-lavender">{profile.headline}</p>
+
+          <motion.div initial={blurIn} animate={shown} transition={d(0.1)} className="mx-auto mt-4 max-w-xl space-y-2 text-[0.98rem] text-white/90 sm:text-[1.08rem] lg:mx-0">
+            {profile.statement.map((s) => (
+              <p key={s}>{s}</p>
+            ))}
+          </motion.div>
+
+          <motion.p initial={blurIn} animate={shown} transition={d(0.2)} className="mx-auto mt-4 flex max-w-xl items-start justify-center gap-2.5 text-[0.95rem] text-white sm:text-base lg:mx-0 lg:justify-start">
+            <span className="mt-[0.5em] h-2 w-2 shrink-0 rounded-full bg-live" aria-hidden="true" />
+            <span>{profile.availability}</span>
+          </motion.p>
+
+          <motion.div initial={blurIn} animate={shown} transition={d(0.3)} className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
+            <GlowButton href={profile.resumeUrl} icon={FolderOpen} external className="!px-5 sm:!px-6">
+              View Resume
+            </GlowButton>
+            <GlowButton href={bookHref(profile)} icon={CalendarDays} external={!!profile.calendlyUrl} className="!px-5 sm:!px-6">
+              Book a call
+            </GlowButton>
+          </motion.div>
+        </div>
 
         {/* Portrait */}
         <motion.div
-          className="relative mx-auto mt-4 w-[min(27rem,80vw)]"
-          initial={{ opacity: 0, y: 50, scale: 0.95, filter: 'blur(10px)' }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.45 }}
+          className="relative order-1 mx-auto w-[9.5rem] sm:w-[13rem] lg:order-2 lg:w-[min(23rem,54vh)]"
+          initial={{ opacity: 0, y: 30, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, ease: EASE }}
           onMouseEnter={() => setScan(true)}
           onMouseLeave={() => setScan(false)}
         >
@@ -216,35 +185,6 @@ export default function Hero({ profile }) {
             <Visor />
             <ScanOverlay on={scan} name={profile.name} />
           </div>
-
-          <button
-            type="button"
-            onFocus={() => setScan(true)}
-            onBlur={() => setScan(false)}
-            onClick={() => setScan((s) => !s)}
-            aria-pressed={scan}
-            className="glass absolute left-[-6%] top-[62%] sm:top-[36%] inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 font-serif text-lg italic text-white sm:left-[-22%] sm:text-xl"
-          >
-            <ScanFace className="h-5 w-5 not-italic" strokeWidth={1.6} aria-hidden="true" />
-            {scan ? 'Scanning…' : (<><span className="sm:hidden">Tap to scan</span><span className="hidden sm:inline">Hover to scan</span></>)}
-          </button>
-        </motion.div>
-
-        <div className="mx-auto -mt-16 h-px w-full max-w-5xl bg-gradient-to-r from-transparent via-white/25 to-transparent sm:-mt-24" aria-hidden="true" />
-
-        <motion.div initial={blurIn} animate={shown} transition={d(0.8)} className="mx-auto mt-7 max-w-3xl space-y-1 text-[1.02rem] text-white/90 sm:text-[1.12rem]">
-          {profile.statement.map((s) => (
-            <p key={s}>{s}</p>
-          ))}
-        </motion.div>
-
-        <motion.div initial={blurIn} animate={shown} transition={d(0.95)} className="mt-8 flex flex-wrap justify-center gap-3">
-          <GlowButton href={profile.resumeUrl} icon={FolderOpen} external>
-            View Resume
-          </GlowButton>
-          <GlowButton href={bookHref(profile)} icon={CalendarDays} external={!!profile.calendlyUrl}>
-            Book a call
-          </GlowButton>
         </motion.div>
       </div>
     </section>

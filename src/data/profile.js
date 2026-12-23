@@ -13,11 +13,10 @@ export const profile = {
   firstName: 'Harsh',
   role: 'AI engineer',
   location: 'Bengaluru, India',
-  availability: 'Open to AI engineering roles',
+  availability: 'Open to internships from January 2027 and full-time roles from July 2027. Based in Bengaluru, open to remote or relocating anywhere.',
 
   // Hero
-  greeting: 'Namaste, I\u2019m,',
-  roles: ['AI Engineer', 'Agent Builder', 'RAG Engineer'],
+  headline: 'AI Engineer: agents and RAG',
   statement: [
     'I take AI past the notebook: agents that route, check their work and wait for approval, and retrieval that cites its sources, served with FastAPI and shipped in Docker.',
     'Computer science at JSS Academy of Technical Education, Bengaluru, graduating 2027.',
@@ -265,7 +264,7 @@ export const profile = {
     { q: 'What roles are you looking for?', a: 'AI engineering roles, especially work on agents and RAG.' },
     { q: 'When do you graduate?', a: 'In 2027, with a B.E. in Computer Science and Engineering from JSS Academy of Technical Education, Bengaluru.' },
     { q: 'Can I see the code?', a: 'Yes. Every project here links to its GitHub repo, with setup steps in the README.' },
-    { q: 'Are you open to remote work or relocating?', a: '' }, // [PLACEHOLDER] your answer
+    { q: 'Are you open to remote work or relocating?', a: 'Yes, both. I am based in Bengaluru and can work remotely or relocate anywhere.' },
     { q: 'What is the best way to reach you?', a: 'Email srivastavaharsh77@gmail.com or message me on LinkedIn.' },
   ],
 
