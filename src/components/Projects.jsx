@@ -124,6 +124,27 @@ function ProjectDialog({ p, onClose }) {
             </div>
           </div>
 
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+              <h4 className="text-sm font-semibold text-muted">My role</h4>
+              <p className="mt-2 text-white/90">{p.role}</p>
+            </div>
+            <div className="rounded-2xl border border-lavender/30 bg-lavender/[0.05] p-5">
+              <h4 className="text-sm font-semibold text-lavender">Result</h4>
+              <p className="mt-2 text-white/90">{p.result}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer" className="pill-outline !border-lavender !bg-lavender !px-5 !text-black">Live demo</a>
+            )}
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" className="pill-outline !px-5">
+              <Github className="h-4 w-4" aria-hidden="true" /> Code on GitHub
+            </a>
+            {p.demo && <span className="text-sm text-muted">Free hosting: the demo can take about a minute to start.</span>}
+          </div>
+
           <ol className="mt-6 flex flex-wrap items-center gap-2 text-sm" aria-label="How it works">
             {p.flow.map((s, i) => (
               <li key={s} className="flex items-center gap-2">
@@ -158,14 +179,6 @@ function ProjectDialog({ p, onClose }) {
                 <li key={t} className="rounded-full bg-white/[0.06] px-3 py-1 text-sm text-white/85">{t}</li>
               ))}
             </ul>
-            <div className="flex gap-3">
-              {p.demo && (
-                <a href={p.demo} target="_blank" rel="noopener noreferrer" className="pill-outline !px-5">Live demo</a>
-              )}
-              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="pill-outline !px-5">
-                <Github className="h-4 w-4" aria-hidden="true" /> Code on GitHub
-              </a>
-            </div>
           </div>
         </div>
       )}
@@ -189,7 +202,7 @@ function ProjectCard({ p, index, onOpen }) {
         aria-label={`${p.name}: ${p.outcome} Open details`}
       >
         <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
-          {p.image ? <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" /> : <ProjectCover p={p} index={index} />}
+          {p.image ? <img src={p.image} alt="" loading="lazy" className="h-auto w-full" /> : <ProjectCover p={p} index={index} />}
         </div>
         <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(520px circle at var(--mx) var(--my), rgba(229,168,245,0.14), transparent 45%)' }} aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black via-black/75 to-transparent" aria-hidden="true" />
@@ -198,6 +211,7 @@ function ProjectCard({ p, index, onOpen }) {
             <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
             {p.file}
           </span>
+          {p.demo && <span className="ml-2 inline-flex rounded-full bg-lavender px-3 py-1 text-xs font-medium text-black">Live demo</span>}
           <span className="mt-3 flex items-center gap-3">
             <span className="text-2xl font-medium tracking-tight sm:text-[2rem]">{p.name}</span>
             <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-white/5 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">

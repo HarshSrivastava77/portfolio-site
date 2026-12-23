@@ -35,7 +35,7 @@ export const profile = {
   socials: {
     github: GH,
     linkedin: 'https://www.linkedin.com/in/harsh-srivastava-364277311/',
-    leetcode: '', // [PLACEHOLDER]
+    leetcode: 'https://leetcode.com/u/harshsri77/',
   },
 
   /**
@@ -49,12 +49,14 @@ export const profile = {
       file: 'tripmate.agent',
       outcome: 'A supervisor routes each request to only the specialists it needs, behind a guardrail and a human approval step.',
       cover: ['Guardrail', 'Supervisor', 'Flights', 'Hotels', 'Weather', 'Budget', 'Human review'],
-      image: '', // [PLACEHOLDER] screenshot or GIF in /public
+      image: 'tripmate.webp',
 
       name: 'TripMate AI',
       kind: 'A multi-agent travel planner with guardrails and human approval',
       repo: `${GH}/TripMate-Ai`,
-      demo: '', // [PLACEHOLDER] live demo URL
+      demo: 'https://tripmate-ai-17hy.onrender.com',
+      role: 'Solo project: design, code, tests and deployment.',
+      result: 'Live demo with 26 automated tests. Testing exposed a budget total about ₹40,000 too low, so code now checks the totals in each plan.',
       problem:
         'Planning a trip means checking flights, hotels, weather and budget together. One giant prompt doing all of it is slow, burns tokens and is hard to trust.',
       solution:
@@ -77,15 +79,17 @@ export const profile = {
     },
     {
       id: 'offline-rag',
-      file: 'offline-rag.py',
+      file: 'document-rag.py',
       outcome: 'Local embeddings, Qdrant and cited answers. Re-ingesting a file never duplicates vectors.',
       cover: ['Chunk', 'BGE embed', 'Qdrant', 'Top-K', 'Grounded prompt', 'Cited answer'],
-      image: '', // [PLACEHOLDER]
+      image: 'document-rag.webp',
 
-      name: 'Offline-Vector RAG',
+      name: 'Document RAG Assistant',
       kind: 'Ask your documents, get answers with citations',
-      repo: `${GH}/Offline-Vector-RAG-Application`,
-      demo: '', // [PLACEHOLDER]
+      repo: `${GH}/Document-RAG-Assistant`,
+      demo: '',
+      role: 'Solo project: design, code, tests and Docker setup.',
+      result: 'Answers cite the source file and page. 20 automated tests, linting and type checks run on every push.',
       problem:
         'Language models answer confidently even when they are wrong, and sending every document to a hosted embedding API adds cost and privacy risk.',
       solution:
@@ -99,12 +103,12 @@ export const profile = {
         { text: 'ruff, black, mypy and pytest. Tests mock the embedder and LLM and use in-memory Qdrant, so they run with no API key.', cite: 2 },
         { text: 'Documented AWS deployment paths: EC2, ECS Fargate with ALB and EFS, and GitHub OIDC.', cite: 4 },
       ],
-      stack: ['FastAPI', 'Qdrant', 'BGE embeddings', 'Groq', 'Docker Compose', 'AWS'],
+      stack: ['FastAPI', 'Qdrant', 'BGE embeddings', 'Groq', 'Docker Compose'],
       sources: [
-        { label: 'README', url: `${GH}/Offline-Vector-RAG-Application#readme` },
-        { label: 'tests/', url: `${GH}/Offline-Vector-RAG-Application/tree/main/tests` },
-        { label: 'docker-compose.yml', url: `${GH}/Offline-Vector-RAG-Application/blob/main/docker-compose.yml` },
-        { label: 'deployment/', url: `${GH}/Offline-Vector-RAG-Application/tree/main/deployment` },
+        { label: 'README', url: `${GH}/Document-RAG-Assistant#readme` },
+        { label: 'tests/', url: `${GH}/Document-RAG-Assistant/tree/main/tests` },
+        { label: 'docker-compose.yml', url: `${GH}/Document-RAG-Assistant/blob/main/docker-compose.yml` },
+        { label: 'deployment/', url: `${GH}/Document-RAG-Assistant/tree/main/deployment` },
       ],
     },
     {
@@ -112,24 +116,26 @@ export const profile = {
       file: 'atlas.chain',
       outcome: 'Two agents research the live web, a writer drafts the report and a critic scores it from 1 to 10.',
       cover: ['Topic', 'Scout', 'Sift', 'Quill', 'Lens', 'Report'],
-      image: '', // [PLACEHOLDER]
+      image: 'atlas.webp',
 
       name: 'Atlas',
       kind: 'A multi-agent research system that writes a report and reviews it',
       repo: `${GH}/LangChain-Multi-Agent-Research-System`,
-      demo: '', // [PLACEHOLDER]
+      demo: 'https://langchain-multi-agent-research-system-kdjd.onrender.com',
+      role: 'Solo project: design, code, tests and deployment.',
+      result: 'Live demo. Each run is capped at 3 searches and 2 page reads, so requests stay within a limit of 8,000 tokens per minute.',
       problem:
         'Researching a topic means searching, reading a dozen pages, writing it up, then checking your own work. Done by hand, that loop is slow.',
       solution:
         'Atlas splits the loop across four specialists. Two tool-using agents gather evidence from the live web, a writer chain drafts the report, and an independent critic chain reviews it.',
       flow: ['Topic', 'Scout searches', 'Sift reads', 'Quill writes', 'Lens critiques', 'Report and review'],
       highlights: [
-        { text: 'Scout (search, via Tavily) and Sift (reader) are LangChain AgentExecutor agents, each with its own tool.', cite: 2 },
+        { text: 'Scout (search, via Tavily) and Sift (reader) are LangChain agents, each with its own tool.', cite: 2 },
         { text: 'Resilient extraction: Trafilatura first, then Readability-lxml, then BeautifulSoup4 as fallbacks.', cite: 3 },
         { text: 'Quill writes the structured report. Lens scores it from 1 to 10 and lists strengths and concrete improvements.', cite: 2 },
         { text: 'Explicit workflow state between stages, with every intermediate result visible in a Streamlit workspace.', cite: 4 },
       ],
-      stack: ['LangChain', 'Llama 3.3 70B on Groq', 'Tavily', 'Trafilatura', 'Streamlit'],
+      stack: ['LangChain', 'gpt-oss-20b on Groq', 'Tavily', 'Trafilatura', 'Streamlit'],
       sources: [
         { label: 'README', url: `${GH}/LangChain-Multi-Agent-Research-System#readme` },
         { label: 'src/agents/agents.py', url: `${GH}/LangChain-Multi-Agent-Research-System/blob/main/src/agents/agents.py` },
@@ -142,12 +148,14 @@ export const profile = {
       file: 'chatbot.graph',
       outcome: 'Seven tools, PDF RAG and an approval step before any action with side effects.',
       cover: ['Message', 'Model', 'Tool?', 'Approve', 'Tool result', 'Answer'],
-      image: '', // [PLACEHOLDER]
+      image: '',
 
       name: 'Agentic Chatbot',
       kind: 'A LangGraph assistant that asks before it acts',
       repo: `${GH}/Agentic-Chatbot-Using-LangGraph`,
-      demo: '', // [PLACEHOLDER]
+      demo: '',
+      role: 'Solo project: design, code and tests.',
+      result: 'No tool with side effects runs without approval, and paused actions survive a restart of the page.',
       problem: 'A chatbot that can take actions should not take them silently.',
       solution:
         'A LangGraph agent that picks from seven tools, reads uploaded PDFs, and pauses for explicit approval before any tool with side effects runs.',
@@ -170,7 +178,7 @@ export const profile = {
 
   // Smaller repos, shown as a compact list under the main projects.
   otherBuilds: [
-    { file: 'rag_bot.py', name: 'RAG_Bot', text: 'Answers questions from the Mathematics for Machine Learning textbook using PDF ingestion, chunking and embeddings.', url: `${GH}/RAG_Bot` },
+    { file: 'rag_bot.py', name: 'RAG_Bot', text: 'Answers questions from a PDF textbook and points to the page, with OpenAI embeddings and Qdrant.', url: `${GH}/RAG_Bot` },
     { file: 'screening.py', name: 'resume-screening', text: 'Parses resumes and job descriptions and scores candidate fit, with Groq and Pydantic.', url: `${GH}/resume-screening` },
     { file: 'weather.agent', name: 'Weather_Agent', text: 'A LangChain ReAct agent on Groq that fetches real-time weather from OpenWeatherMap.', url: `${GH}/Weather_Agent` },
   ],
