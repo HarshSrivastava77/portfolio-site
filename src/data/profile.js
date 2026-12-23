@@ -214,7 +214,7 @@ export const profile = {
       name: 'HackAthena',
       mark: 'HA',
       period: '2025',
-      title: 'Runner-up, HackAthena 2025',
+      title: 'Top 3, HackAthena 2025',
       text: 'A national-level hackathon with 1,259 registered teams. Our team of 4 built a heart rate analyzer that picks up sudden changes from a person’s movements. I worked on the AI part, using a basic neural network.',
       points: ['Team of 4', 'AI part', 'Neural network'],
     },
