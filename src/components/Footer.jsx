@@ -8,7 +8,6 @@ export default function Footer({ profile }) {
     ['Email', `mailto:${profile.email}`, Mail],
     ['GitHub', profile.socials.github, Github],
     ['LinkedIn', profile.socials.linkedin, Linkedin],
-    ['Résumé', profile.resumeUrl, FileText],
   ];
   return (
     <footer className="wrap relative z-10 pb-8">
@@ -32,7 +31,13 @@ export default function Footer({ profile }) {
               <span className="text-muted">Agents that check their work. Retrieval that cites its sources.</span>
             </p>
           </div>
-          <ul className="flex gap-3">
+          <ul className="flex flex-wrap gap-3">
+            <li className="w-full sm:w-auto">
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[0.98rem] transition-colors hover:bg-white/[0.1]">
+                <FileText className="h-5 w-5" aria-hidden="true" />
+                View Resume
+              </a>
+            </li>
             {icons.map(([label, url, Icon]) => (
               <li key={label}>
                 <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] transition-colors hover:bg-white/[0.1]" aria-label={label}>

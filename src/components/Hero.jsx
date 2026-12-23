@@ -239,8 +239,8 @@ export default function Hero({ profile }) {
         </motion.div>
 
         <motion.div initial={blurIn} animate={shown} transition={d(0.95)} className="mt-8 flex flex-wrap justify-center gap-3">
-          <GlowButton href={profile.resumeUrl} icon={FolderOpen} download="Harsh-Srivastava-Resume.pdf">
-            View résumé
+          <GlowButton href={profile.resumeUrl} icon={FolderOpen} external>
+            View Resume
           </GlowButton>
           <GlowButton href={bookHref(profile)} icon={CalendarDays} external={!!profile.calendlyUrl}>
             Book a call

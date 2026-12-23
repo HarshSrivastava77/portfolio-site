@@ -24,7 +24,7 @@ export const profile = {
   ],
 
   photo: 'harsh.webp', // in /public. Background-removed portrait.
-  resumeUrl: 'resume.pdf', // in /public
+  resumeUrl: 'https://drive.google.com/file/d/1R4JflU3WQGlYZpZZBNqOHDOhQCrlj_Ss/view?usp=sharing', // Google Drive, opens in a new tab
 
   email: 'srivastavaharsh77@gmail.com',
   phone: '+91 9097152029',
